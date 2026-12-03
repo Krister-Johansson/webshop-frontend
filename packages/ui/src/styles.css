@@ -9,8 +9,8 @@
 @source "./";
 
 /*
- * Theme tokens: a cool neutral palette with Geist, in a light and a dark theme that map the same
- * roles. Surfaces are layered: the page, cards raised on it with a hairline border and a soft
+ * Theme tokens: warm neutrals and a forest green brand color with Geist, in a light and a dark
+ * theme that map the same roles. Surfaces are layered: the page, cards raised on it with a hairline border and a soft
  * shadow, and popovers above those. Status colors always come with a label or an icon.
  * Light tokens live on :root. Dark tokens apply when UI SDK sets data-color-scheme="dark" on <html>,
  * when it is "system" and the browser prefers dark, or under a .dark class. Portals render into
@@ -45,6 +45,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -93,31 +95,35 @@
   --theme-font-mono: "Geist Mono Variable", "Geist Mono", monospace;
   --theme-font-heading: var(--theme-font-sans);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0.006 286);
+  --foreground: oklch(0.2 0.012 60);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.006 286);
+  --card-foreground: oklch(0.2 0.012 60);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.006 286);
-  --primary: oklch(0.21 0.006 286);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.002 286);
-  --secondary-foreground: oklch(0.21 0.006 286);
-  --muted: oklch(0.962 0.002 286);
-  /* zinc-600: 7:1 on white and the page. */
-  --muted-foreground: oklch(0.47 0.014 286);
-  --accent: oklch(0.955 0.003 286);
-  --accent-foreground: oklch(0.21 0.006 286);
+  --popover-foreground: oklch(0.2 0.012 60);
+  /* The deep brand green of the logo and the shop's top strip, the same in both themes. */
+  --brand: oklch(0.36 0.065 158);
+  --brand-foreground: oklch(0.97 0.012 150);
+  /* The brand green of buttons and the cart count. */
+  --primary: oklch(0.4 0.075 158);
+  --primary-foreground: oklch(0.985 0.008 150);
+  --secondary: oklch(0.955 0.006 80);
+  --secondary-foreground: oklch(0.22 0.012 60);
+  --muted: oklch(0.952 0.006 80);
+  /* 7:1 on white and on the page. */
+  --muted-foreground: oklch(0.47 0.018 60);
+  --accent: oklch(0.948 0.008 80);
+  --accent-foreground: oklch(0.22 0.012 60);
   --destructive: oklch(0.55 0.21 25);
-  --border: oklch(0.915 0.004 286);
-  --input: oklch(0.89 0.005 286);
-  --ring: oklch(0.6 0.012 286);
-  /* The page behind the cards. */
-  --page: oklch(0.975 0.002 286);
-  /* A raised surface inside a card, such as a hovered row or a product tile. */
-  --surface: oklch(0.982 0.001 286);
-  --card-shadow: 0 1px 2px oklch(0.2 0.01 286 / 5%), 0 6px 20px -10px oklch(0.2 0.01 286 / 12%);
-  --raised-shadow: 0 1px 2px oklch(0.2 0.01 286 / 6%), 0 18px 40px -16px oklch(0.2 0.01 286 / 22%);
-  --primary-glow: 0 1px 2px oklch(0.2 0.01 286 / 20%), inset 0 1px 0 oklch(1 0 0 / 12%);
+  --border: oklch(0.905 0.01 80);
+  --input: oklch(0.87 0.012 80);
+  --ring: oklch(0.55 0.08 158);
+  /* The page behind the cards: a warm off-white. */
+  --page: oklch(0.978 0.005 80);
+  /* A raised surface inside a card, such as a hovered row or an image tile. */
+  --surface: oklch(0.966 0.007 80);
+  --card-shadow: 0 1px 2px oklch(0.25 0.02 60 / 5%), 0 6px 20px -10px oklch(0.25 0.02 60 / 12%);
+  --raised-shadow: 0 1px 2px oklch(0.25 0.02 60 / 6%), 0 18px 40px -16px oklch(0.25 0.02 60 / 22%);
+  --primary-glow: 0 1px 2px oklch(0.3 0.06 158 / 25%), inset 0 1px 0 oklch(1 0 0 / 14%);
   /* On its way, such as paid or shipped: blue. */
   --status-ok: #1d5fa8;
   --status-ok-bg: #eff5fc;
@@ -139,33 +145,33 @@
 /* The dark token set. Kept in one place and applied by the selectors below. */
 @utility dark-tokens {
   color-scheme: dark;
-  --background: oklch(0.145 0.003 286);
-  --foreground: oklch(0.965 0.002 286);
-  --card: oklch(0.182 0.004 286);
-  --card-foreground: oklch(0.965 0.002 286);
-  --popover: oklch(0.205 0.005 286);
-  --popover-foreground: oklch(0.965 0.002 286);
-  --primary: oklch(0.955 0.002 286);
-  --primary-foreground: oklch(0.17 0.004 286);
-  --secondary: oklch(0.235 0.005 286);
-  --secondary-foreground: oklch(0.965 0.002 286);
-  --muted: oklch(0.235 0.005 286);
-  --muted-foreground: oklch(0.69 0.01 286);
-  --accent: oklch(0.255 0.006 286);
-  --accent-foreground: oklch(0.965 0.002 286);
+  --background: oklch(0.145 0.003 75);
+  --foreground: oklch(0.965 0.002 75);
+  --card: oklch(0.182 0.004 75);
+  --card-foreground: oklch(0.965 0.002 75);
+  --popover: oklch(0.205 0.005 75);
+  --popover-foreground: oklch(0.965 0.002 75);
+  --primary: oklch(0.8 0.11 158);
+  --primary-foreground: oklch(0.2 0.04 158);
+  --secondary: oklch(0.235 0.005 75);
+  --secondary-foreground: oklch(0.965 0.002 75);
+  --muted: oklch(0.235 0.005 75);
+  --muted-foreground: oklch(0.69 0.01 75);
+  --accent: oklch(0.255 0.006 75);
+  --accent-foreground: oklch(0.965 0.002 75);
   --destructive: oklch(0.7 0.19 23);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.62 0.012 286);
-  --page: oklch(0.135 0.003 286);
-  --surface: oklch(0.205 0.005 286);
+  --ring: oklch(0.7 0.09 158);
+  --page: oklch(0.135 0.003 75);
+  --surface: oklch(0.205 0.005 75);
   --card-shadow:
     inset 0 1px 0 oklch(1 0 0 / 4%), 0 1px 2px oklch(0 0 0 / 35%),
     0 10px 30px -14px oklch(0 0 0 / 70%);
   --raised-shadow:
     inset 0 1px 0 oklch(1 0 0 / 6%), 0 2px 4px oklch(0 0 0 / 40%),
     0 24px 48px -16px oklch(0 0 0 / 80%);
-  --primary-glow: 0 0 0 1px oklch(1 0 0 / 12%), 0 0 22px -6px oklch(1 0 0 / 45%);
+  --primary-glow: 0 0 0 1px oklch(1 0 0 / 10%), 0 0 22px -8px oklch(0.8 0.11 158 / 45%);
   --status-ok: oklch(0.76 0.13 250);
   --status-ok-bg: oklch(0.76 0.13 250 / 10%);
   --status-ok-border: oklch(0.76 0.13 250 / 26%);

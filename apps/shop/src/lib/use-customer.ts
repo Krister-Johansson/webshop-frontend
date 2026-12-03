@@ -4,7 +4,7 @@ import { useStoredValue } from './stored-value';
 import { customerStore } from './stores';
 
 /**
- * The customer the shop acts for ("Shopping as"): the saved choice, or the first customer until
+ * The customer My orders lists and checkout starts with: the saved choice, or the first customer until
  * someone picks one.
  */
 export function useCurrentCustomer() {

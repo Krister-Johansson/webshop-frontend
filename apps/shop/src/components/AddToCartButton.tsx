@@ -1,18 +1,24 @@
-import { buttonOutline, buttonPrimary, cn } from '@webshop/ui';
-import { Check, ShoppingCart } from 'lucide-react';
+import { buttonOutline, buttonPrimary, buttonSmall, cn } from '@webshop/ui';
+import { Check, Plus, ShoppingBag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCart } from '@/lib/stores';
 
-/** Adds an item to the cart and says "Added" for a moment. Disabled when out of stock. */
+/**
+ * Adds an item to the cart and says "Added" for a moment. Disabled when out of stock or when the
+ * cart already holds all there is. `primary` is the large button on the item page; `compact` is
+ * the small one on a catalog card.
+ */
 export function AddToCartButton({
   item,
   quantity = 1,
   primary = false,
+  compact = false,
   className,
 }: {
   item: { id: string; name: string; available: number };
   quantity?: number;
   primary?: boolean;
+  compact?: boolean;
   className?: string;
 }) {
   const cart = useCart();
@@ -27,6 +33,17 @@ export function AddToCartButton({
     return () => clearTimeout(timer);
   }, [added]);
 
+  const label = soldOut
+    ? 'Out of stock'
+    : full
+      ? 'All in your cart'
+      : added
+        ? 'Added'
+        : compact
+          ? 'Add'
+          : 'Add to cart';
+  const Icon = added ? Check : compact ? Plus : ShoppingBag;
+
   return (
     <button
       type="button"
@@ -36,10 +53,16 @@ export function AddToCartButton({
         cart.add(item.id, quantity, item.available);
         setAdded(true);
       }}
-      className={cn(primary ? buttonPrimary : buttonOutline, className)}
+      className={cn(
+        primary ? buttonPrimary : buttonOutline,
+        primary && 'h-11 px-6 text-[15px]',
+        compact && cn(buttonSmall, 'h-8 rounded-full px-3'),
+        added && !primary && 'border-status-pass-border text-status-pass',
+        className,
+      )}
     >
-      {added ? <Check aria-hidden /> : <ShoppingCart aria-hidden />}
-      {soldOut ? 'Out of stock' : full ? 'All in your cart' : added ? 'Added' : 'Add to cart'}
+      <Icon aria-hidden />
+      {label}
     </button>
   );
 }

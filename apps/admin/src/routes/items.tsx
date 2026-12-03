@@ -14,6 +14,7 @@ import {
   Money,
   oreToKronorInput,
   PageHeader,
+  ProductImage,
   StatusBadge,
   TableSkeleton,
   Td,
@@ -32,7 +33,7 @@ import {
 import { count, priceInOre, text } from '@/lib/forms';
 
 export const Route = createFileRoute('/items')({
-  head: () => ({ meta: [{ title: 'Items · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Items · Norrstig admin' }] }),
   component: ItemsPage,
 });
 
@@ -83,7 +84,21 @@ function ItemsPage() {
               <Td className="hidden @5xl:table-cell">
                 <span className={chip}>{item.sku}</span>
               </Td>
-              <Td className="truncate font-medium">{item.name}</Td>
+              <Td>
+                <div className="flex min-w-0 items-center gap-3">
+                  <ProductImage
+                    src={item.imageUrl}
+                    name={item.name}
+                    className="size-10 shrink-0 rounded-md"
+                  />
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">{item.name}</span>
+                    <span className="font-mono text-muted-foreground text-xs @5xl:hidden">
+                      {item.sku}
+                    </span>
+                  </div>
+                </div>
+              </Td>
               <Td className="text-right">
                 <Money cents={item.priceCents} />
               </Td>
@@ -144,6 +159,7 @@ function CreateItemDialog() {
               name: text(values, 'name'),
               description: text(values, 'description'),
               priceCents: priceInOre(values, 'price'),
+              imageUrl: text(values, 'imageUrl') || null,
               stock: count(values, 'stock', 'Stock'),
             },
           },
@@ -162,6 +178,12 @@ function CreateItemDialog() {
           placeholder="149,00"
         />
         <TextField label="Stock" name="stock" type="number" min={0} defaultValue={0} required />
+        <TextField
+          label="Image URL"
+          name="imageUrl"
+          placeholder="/images/items/mug-001.jpg"
+          className="sm:col-span-2"
+        />
       </div>
     </FormDialog>
   );
@@ -192,6 +214,7 @@ function EditItemDialog({ item }: { item: AdminItemFragment }) {
               name: text(values, 'name'),
               description: text(values, 'description'),
               priceCents: priceInOre(values, 'price'),
+              imageUrl: text(values, 'imageUrl') || null,
               active: values.get('active') === 'on',
             },
           },
@@ -206,6 +229,12 @@ function EditItemDialog({ item }: { item: AdminItemFragment }) {
         required
         inputMode="decimal"
         defaultValue={oreToKronorInput(item.priceCents)}
+      />
+      <TextField
+        label="Image URL"
+        name="imageUrl"
+        placeholder="/images/items/mug-001.jpg"
+        defaultValue={item.imageUrl ?? ''}
       />
       <CheckboxField
         label="Active (for sale in the shop)"

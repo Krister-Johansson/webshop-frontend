@@ -27,6 +27,10 @@ fragment ShopOrder on Order {
     quantity
     totalCents
     status
+    item {
+      id
+      imageUrl
+    }
   }
   payment {
     id
@@ -67,8 +71,13 @@ query MyOrders($customerId: ID!) {
       createdAt
       lines {
         id
+        name
         quantity
         status
+        item {
+          id
+          imageUrl
+        }
       }
     }
   }

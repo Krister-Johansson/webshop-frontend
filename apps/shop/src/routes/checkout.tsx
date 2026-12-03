@@ -2,6 +2,7 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import {
   BlockSkeleton,
+  BRAND_NAME,
   buttonPrimary,
   card,
   cn,
@@ -10,11 +11,12 @@ import {
   errorMessage,
   Money,
   PageHeader,
+  ProductImage,
   SelectField,
   Spinner,
   TextField,
 } from '@webshop/ui';
-import { ShoppingCart } from 'lucide-react';
+import { Lock, ShoppingBag } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import {
   CatalogItemsDocument,
@@ -27,7 +29,7 @@ import { customerStore, useCart } from '@/lib/stores';
 import { useCurrentCustomer } from '@/lib/use-customer';
 
 export const Route = createFileRoute('/checkout')({
-  head: () => ({ meta: [{ title: 'Checkout · Webshop' }] }),
+  head: () => ({ meta: [{ title: `Checkout · ${BRAND_NAME}` }] }),
   component: CheckoutPage,
 });
 
@@ -121,6 +123,8 @@ function CheckoutPage() {
         shippingAddress = details;
       }
       if (!customerId) throw new Error('Pick a customer.');
+      // My orders lists the orders of the customer who checked out last.
+      customerStore.set(customerId);
       const result = await placeOrder({
         variables: {
           input: {
@@ -144,7 +148,7 @@ function CheckoutPage() {
       <>
         <PageHeader title="Checkout" />
         <EmptyState
-          icon={ShoppingCart}
+          icon={ShoppingBag}
           title="Your cart is empty"
           action={
             <Link to="/" className={buttonPrimary}>
@@ -238,26 +242,43 @@ function CheckoutPage() {
           </div>
           <section
             aria-labelledby="order-summary"
-            className={cn(card, 'flex flex-col gap-4 p-5 lg:sticky lg:top-20')}
+            className={cn(card, 'flex flex-col gap-4 p-5 lg:sticky lg:top-24')}
           >
             <h2 id="order-summary" className="font-semibold text-[15px] tracking-tight">
               Order summary
             </h2>
-            <ul className="flex flex-col gap-2 text-sm">
-              {priced.lines.map((line) => (
-                <li key={line.itemId} className="flex justify-between gap-3">
-                  <span className="min-w-0 truncate">
-                    {line.quantity} × {line.item?.name ?? 'Item no longer sold'}
-                  </span>
-                  <Money cents={line.totalCents} />
-                </li>
-              ))}
+            <ul className="flex flex-col gap-3 text-sm">
+              {priced.lines.map((line) => {
+                const name = line.item?.name ?? 'Item no longer sold';
+                return (
+                  <li key={line.itemId} className="flex items-center gap-3">
+                    <div className="relative shrink-0">
+                      <ProductImage
+                        src={line.item?.imageUrl}
+                        name={name}
+                        className="size-14 rounded-lg"
+                      />
+                      <span className="absolute -top-1.5 -right-1.5 inline-flex size-5 items-center justify-center rounded-full bg-foreground font-medium text-[11px] text-background tabular-nums">
+                        {line.quantity}
+                      </span>
+                    </div>
+                    <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+                    <Money cents={line.totalCents} />
+                  </li>
+                );
+              })}
             </ul>
-            <dl className="flex items-baseline justify-between gap-4 border-t pt-4">
-              <dt className="text-muted-foreground">Total</dt>
-              <dd className="font-semibold text-lg">
-                <Money cents={priced.subtotalCents} />
-              </dd>
+            <dl className="flex flex-col gap-2 border-t pt-4 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">Shipping</dt>
+                <dd>Free</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="font-medium">Total</dt>
+                <dd className="font-semibold text-xl">
+                  <Money cents={priced.subtotalCents} />
+                </dd>
+              </div>
             </dl>
             {!priced.canOrder && (
               <p className="text-status-fail text-xs">
@@ -272,11 +293,14 @@ function CheckoutPage() {
             <button
               type="submit"
               disabled={pending || !priced.canOrder}
-              className={cn(buttonPrimary, 'w-full')}
+              className={cn(buttonPrimary, 'h-11 w-full text-[15px]')}
             >
-              {pending && <Spinner />}
+              {pending ? <Spinner /> : <Lock aria-hidden />}
               Place order
             </button>
+            <p className="text-center text-muted-foreground text-xs">
+              The amount is reserved now and charged when the parcel ships.
+            </p>
           </section>
         </form>
       )}

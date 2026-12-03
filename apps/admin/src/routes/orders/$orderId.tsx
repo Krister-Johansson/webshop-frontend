@@ -25,6 +25,7 @@ import {
   PageHeader,
   Panel,
   PaymentStatusBadge,
+  ProductImage,
   Spinner,
   Td,
   TextAreaField,
@@ -48,7 +49,7 @@ import {
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 export const Route = createFileRoute('/orders/$orderId')({
-  head: () => ({ meta: [{ title: 'Order · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Order · Norrstig admin' }] }),
   component: OrderPage,
 });
 
@@ -268,12 +269,19 @@ function LinesTable({ order }: { order: AdminOrderFragment }) {
         {order.lines.map((line) => (
           <tr key={line.id}>
             <Td>
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate font-medium">{line.name}</span>
-                <span className="font-mono text-muted-foreground text-xs">{line.sku}</span>
-                <span className="mt-1.5 @2xl:hidden">
-                  <LineStatusBadge status={line.status} />
-                </span>
+              <div className="flex min-w-0 items-center gap-3">
+                <ProductImage
+                  src={line.item.imageUrl}
+                  name={line.name}
+                  className="hidden size-11 shrink-0 rounded-md @xl:block"
+                />
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate font-medium">{line.name}</span>
+                  <span className="font-mono text-muted-foreground text-xs">{line.sku}</span>
+                  <span className="mt-1.5 @2xl:hidden">
+                    <LineStatusBadge status={line.status} />
+                  </span>
+                </div>
               </div>
             </Td>
             <Td>{line.quantity}</Td>

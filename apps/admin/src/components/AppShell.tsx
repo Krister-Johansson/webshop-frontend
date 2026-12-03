@@ -7,10 +7,11 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@ui-sdk/react/drawer';
-import { buttonOutline, buttonSmall, cn, ThemeToggle } from '@webshop/ui';
-import { Menu, Store, X } from 'lucide-react';
+import { BrandLockup, buttonOutline, buttonSmall, cn, ThemeToggle } from '@webshop/ui';
+import { ExternalLink, Menu, X } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { MainNav } from '@/components/MainNav';
+import { SHOP_URL } from '@/config';
 
 /**
  * The frame of every page: a sidebar with the name and the sections, and beside it a 56px header
@@ -28,7 +29,16 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 md:px-8">
             <SidebarDrawer />
             <span className="font-medium text-muted-foreground text-sm">Back office</span>
-            <ThemeToggle className="ml-auto" />
+            <a
+              href={SHOP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonOutline, buttonSmall, 'ml-auto')}
+            >
+              Open the shop
+              <ExternalLink aria-hidden className="size-3.5" />
+            </a>
+            <ThemeToggle />
           </div>
         </header>
         <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 pt-7 pb-12 md:px-8">
@@ -42,17 +52,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 /** The name with its mark, linking to the overview. */
 function Brand() {
   return (
-    <Link
-      to="/"
-      className="flex min-w-0 items-center gap-2.5 font-semibold text-[15px] tracking-tight"
-    >
-      <span
-        aria-hidden
-        className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.06] shadow-xs"
-      >
-        <Store className="size-4" strokeWidth={1.75} />
-      </span>
-      Webshop admin
+    <Link to="/" aria-label="Norrstig back office, to the overview" className="min-w-0">
+      <BrandLockup subtitle="Back office" />
     </Link>
   );
 }

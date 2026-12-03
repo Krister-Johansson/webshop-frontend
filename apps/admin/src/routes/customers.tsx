@@ -18,7 +18,7 @@ import { AdminCreateCustomerDocument, AdminCustomersDocument } from '@/gql-types
 import { text } from '@/lib/forms';
 
 export const Route = createFileRoute('/customers')({
-  head: () => ({ meta: [{ title: 'Customers · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Customers · Norrstig admin' }] }),
   component: CustomersPage,
 });
 

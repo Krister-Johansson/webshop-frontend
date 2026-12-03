@@ -9,6 +9,8 @@ const proxy = {
 };
 
 export default defineConfig({
+  // Both apps serve the shared files in packages/ui/public: the favicon and the item photos.
+  publicDir: '../../packages/ui/public',
   resolve: {
     tsconfigPaths: true,
   },

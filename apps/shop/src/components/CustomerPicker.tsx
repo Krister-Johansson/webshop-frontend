@@ -2,21 +2,21 @@ import { cn, field } from '@webshop/ui';
 import { useId } from 'react';
 import { useCurrentCustomer } from '@/lib/use-customer';
 
-/** "Shopping as": there is no sign-in, so the shop acts for the customer picked here. */
+/**
+ * There is no sign-in, so My orders lists one demo customer's orders: the one who checked out
+ * last, or the one picked here.
+ */
 export function CustomerPicker() {
   const id = useId();
   const { customer, customers, loading, setCustomerId } = useCurrentCustomer();
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <label
-        htmlFor={id}
-        className="sr-only whitespace-nowrap text-muted-foreground text-xs md:not-sr-only"
-      >
-        Shopping as
+      <label htmlFor={id} className="whitespace-nowrap text-muted-foreground text-sm">
+        Orders for
       </label>
       <select
         id={id}
-        className={cn(field, 'h-9 w-auto max-w-44 pr-8')}
+        className={cn(field, 'w-auto max-w-52 pr-8')}
         value={customer?.id ?? ''}
         disabled={loading || customers.length === 0}
         onChange={(event) => setCustomerId(event.target.value)}

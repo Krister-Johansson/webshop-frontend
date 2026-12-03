@@ -5,6 +5,7 @@ query CatalogItems {
     name
     description
     priceCents
+    imageUrl
     available
   }
 }
@@ -16,6 +17,7 @@ query CatalogItem($id: ID!) {
     name
     description
     priceCents
+    imageUrl
     available
     active
   }

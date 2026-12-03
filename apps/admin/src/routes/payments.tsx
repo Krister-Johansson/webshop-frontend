@@ -20,7 +20,7 @@ import { CreditCard } from 'lucide-react';
 import { PaymentsDocument } from '@/gql-types/graphql';
 
 export const Route = createFileRoute('/payments')({
-  head: () => ({ meta: [{ title: 'Payments · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Payments · Norrstig admin' }] }),
   component: PaymentsPage,
 });
 

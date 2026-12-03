@@ -21,7 +21,7 @@ export const Route = createFileRoute('/orders/')({
   // The status filter lives in the URL, so a filtered list can be linked and reloaded.
   validateSearch: (search: Record<string, unknown>): OrdersSearch =>
     isOrderStatus(search.status) ? { status: search.status } : {},
-  head: () => ({ meta: [{ title: 'Orders · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Orders · Norrstig admin' }] }),
   component: OrdersPage,
 });
 

@@ -19,7 +19,7 @@ import { StatTile } from '@/components/StatTile';
 import { OrdersDocument } from '@/gql-types/graphql';
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'Overview · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Overview · Norrstig admin' }] }),
   component: OverviewPage,
 });
 

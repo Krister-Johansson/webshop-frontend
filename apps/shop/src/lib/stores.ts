@@ -4,7 +4,7 @@ import { createStoredValue, useStoredValue } from './stored-value';
 /** The cart, in localStorage under webshop.cart. */
 export const cartStore = createStoredValue<CartLine[]>('webshop.cart', parseCart, []);
 
-/** The customer chosen in "Shopping as", in localStorage under webshop.customerId. */
+/** The customer who checked out last or was picked on My orders, in localStorage under webshop.customerId. */
 export const customerStore = createStoredValue<string | null>(
   'webshop.customerId',
   (raw) => (typeof raw === 'string' && raw ? raw : null),

@@ -26,7 +26,7 @@ import {
 } from '@/gql-types/graphql';
 
 export const Route = createFileRoute('/deliveries')({
-  head: () => ({ meta: [{ title: 'Deliveries · Webshop admin' }] }),
+  head: () => ({ meta: [{ title: 'Deliveries · Norrstig admin' }] }),
   component: DeliveriesPage,
 });
 

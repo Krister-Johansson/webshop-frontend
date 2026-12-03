@@ -4,6 +4,7 @@ fragment AdminItem on Item {
   name
   description
   priceCents
+  imageUrl
   stock
   reserved
   available

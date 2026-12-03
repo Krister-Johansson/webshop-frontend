@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import {
   BlockSkeleton,
+  BRAND_NAME,
   DataTable,
   DetailList,
   EmptyState,
@@ -15,6 +16,7 @@ import {
   orderPollInterval,
   PageHeader,
   Panel,
+  ProductImage,
   Td,
   Th,
   usePolling,
@@ -24,7 +26,7 @@ import { OrderNotice } from '@/components/OrderNotice';
 import { ShopOrderDocument } from '@/gql-types/graphql';
 
 export const Route = createFileRoute('/orders/$orderId')({
-  head: () => ({ meta: [{ title: 'Order · Webshop' }] }),
+  head: () => ({ meta: [{ title: `Order · ${BRAND_NAME}` }] }),
   component: OrderPage,
 });
 
@@ -81,7 +83,7 @@ function OrderPage() {
                 caption="Order lines"
                 head={
                   <>
-                    <Th className="w-[40%]">Item</Th>
+                    <Th className="w-[44%]">Item</Th>
                     <Th className="hidden @lg:table-cell">Price</Th>
                     <Th className="w-16">Qty</Th>
                     <Th>Status</Th>
@@ -92,9 +94,24 @@ function OrderPage() {
                 {order.lines.map((line) => (
                   <tr key={line.id}>
                     <Td>
-                      <div className="flex min-w-0 flex-col">
-                        <span className="truncate font-medium">{line.name}</span>
-                        <span className="font-mono text-muted-foreground text-xs">{line.sku}</span>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <ProductImage
+                          src={line.item.imageUrl}
+                          name={line.name}
+                          className="size-12 shrink-0 rounded-md"
+                        />
+                        <div className="flex min-w-0 flex-col">
+                          <Link
+                            to="/items/$itemId"
+                            params={{ itemId: line.itemId }}
+                            className="truncate font-medium underline-offset-4 hover:underline"
+                          >
+                            {line.name}
+                          </Link>
+                          <span className="font-mono text-muted-foreground text-xs">
+                            {line.sku}
+                          </span>
+                        </div>
                       </div>
                     </Td>
                     <Td className="hidden @lg:table-cell">

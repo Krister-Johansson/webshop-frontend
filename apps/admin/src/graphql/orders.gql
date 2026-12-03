@@ -55,6 +55,7 @@ fragment AdminOrder on Order {
     allowedActions
     item {
       id
+      imageUrl
       stock
       reserved
       available
