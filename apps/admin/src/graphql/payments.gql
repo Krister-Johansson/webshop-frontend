@@ -1,0 +1,16 @@
+query Payments {
+  payments {
+    id
+    orderId
+    orderNumber
+    amountCents
+    refundedCents
+    status
+    failureReason
+    releaseReason
+    createdAt
+    authorizedAt
+    completedAt
+    releasedAt
+  }
+}

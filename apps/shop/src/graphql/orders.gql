@@ -1,0 +1,75 @@
+fragment ShopOrder on Order {
+  id
+  number
+  status
+  customerId
+  totalCents
+  refundedCents
+  trackingNumber
+  carrier
+  failureReason
+  paymentCaptured
+  createdAt
+  updatedAt
+  shippingAddress {
+    name
+    street
+    postalCode
+    city
+    country
+  }
+  lines {
+    id
+    itemId
+    name
+    sku
+    unitPriceCents
+    quantity
+    totalCents
+    status
+  }
+  payment {
+    id
+    status
+    releasedAt
+  }
+  history {
+    id
+    type
+    note
+    at
+  }
+}
+
+mutation PlaceOrder($input: PlaceOrderInput!) {
+  placeOrder(input: $input) {
+    ...ShopOrder
+  }
+}
+
+query ShopOrder($id: ID!) {
+  order(id: $id) {
+    ...ShopOrder
+  }
+}
+
+query MyOrders($customerId: ID!) {
+  customer(id: $customerId) {
+    id
+    name
+    orders {
+      id
+      number
+      status
+      paymentCaptured
+      totalCents
+      refundedCents
+      createdAt
+      lines {
+        id
+        quantity
+        status
+      }
+    }
+  }
+}

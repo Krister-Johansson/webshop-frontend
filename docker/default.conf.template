@@ -1,0 +1,29 @@
+# Filled in by envsubst when the container starts; only defined variables such as GATEWAY_URL
+# are replaced, so nginx's own variables stay as they are.
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # The API: passed on to the gateway with the path as it is.
+    location /graphql {
+        proxy_pass ${GATEWAY_URL};
+        proxy_http_version 1.1;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Built assets have a hash in their name, so they can be cached for good.
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Every other path is a client route: serve the file if there is one, else the app shell.
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
+    }
+}

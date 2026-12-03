@@ -1,0 +1,138 @@
+fragment OrderRow on Order {
+  id
+  number
+  status
+  allowedActions
+  paymentCaptured
+  totalCents
+  refundedCents
+  createdAt
+  customer {
+    id
+    name
+  }
+  lines {
+    id
+    status
+  }
+}
+
+fragment AdminOrder on Order {
+  id
+  number
+  status
+  customerId
+  totalCents
+  refundedCents
+  trackingNumber
+  carrier
+  failureReason
+  paymentCaptured
+  allowedActions
+  createdAt
+  updatedAt
+  customer {
+    id
+    name
+    email
+  }
+  shippingAddress {
+    name
+    street
+    postalCode
+    city
+    country
+  }
+  lines {
+    id
+    itemId
+    name
+    sku
+    unitPriceCents
+    quantity
+    totalCents
+    status
+    allowedActions
+    item {
+      id
+      stock
+      reserved
+      available
+    }
+  }
+  payment {
+    id
+    status
+    amountCents
+    refundedCents
+    failureReason
+    createdAt
+    authorizedAt
+    completedAt
+    releasedAt
+    releaseReason
+    refunds {
+      id
+      amountCents
+      lineIds
+      createdAt
+    }
+  }
+  delivery {
+    id
+    trackingNumber
+    carrier
+    status
+    failureReason
+    createdAt
+    deliveredAt
+  }
+  history {
+    id
+    type
+    note
+    at
+  }
+}
+
+query Orders($status: OrderStatus) {
+  orders(status: $status) {
+    ...OrderRow
+  }
+}
+
+query AdminOrder($id: ID!) {
+  order(id: $id) {
+    ...AdminOrder
+  }
+}
+
+mutation AcceptOrder($id: ID!) {
+  acceptOrder(id: $id) {
+    ...AdminOrder
+  }
+}
+
+mutation CancelOrder($id: ID!, $reason: String) {
+  cancelOrder(id: $id, reason: $reason) {
+    ...AdminOrder
+  }
+}
+
+mutation RefundOrder($id: ID!) {
+  refundOrder(id: $id) {
+    ...AdminOrder
+  }
+}
+
+mutation MarkLineOutOfStock($lineId: ID!) {
+  markLineOutOfStock(lineId: $lineId) {
+    ...AdminOrder
+  }
+}
+
+mutation RefundLine($lineId: ID!) {
+  refundLine(lineId: $lineId) {
+    ...AdminOrder
+  }
+}

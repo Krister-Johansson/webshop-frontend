@@ -1,0 +1,22 @@
+query CatalogItems {
+  items {
+    id
+    sku
+    name
+    description
+    priceCents
+    available
+  }
+}
+
+query CatalogItem($id: ID!) {
+  item(id: $id) {
+    id
+    sku
+    name
+    description
+    priceCents
+    available
+    active
+  }
+}

@@ -1,0 +1,31 @@
+query AdminCustomers {
+  customers {
+    id
+    name
+    email
+    street
+    postalCode
+    city
+    country
+    createdAt
+    orders {
+      id
+    }
+  }
+}
+
+mutation AdminCreateCustomer($input: CreateCustomerInput!) {
+  createCustomer(input: $input) {
+    id
+    name
+    email
+    street
+    postalCode
+    city
+    country
+    createdAt
+    orders {
+      id
+    }
+  }
+}

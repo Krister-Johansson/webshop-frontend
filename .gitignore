@@ -1,0 +1,15 @@
+node_modules
+dist
+.output
+.tanstack
+.nitro
+*.local
+coverage
+junit.xml
+.DS_Store
+*.log
+
+# Environment files stay local; only the examples are committed.
+.env
+.env.*
+!.env.example

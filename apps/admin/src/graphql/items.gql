@@ -1,0 +1,36 @@
+fragment AdminItem on Item {
+  id
+  sku
+  name
+  description
+  priceCents
+  stock
+  reserved
+  available
+  active
+  updatedAt
+}
+
+query AdminItems {
+  items(includeInactive: true) {
+    ...AdminItem
+  }
+}
+
+mutation CreateItem($input: CreateItemInput!) {
+  createItem(input: $input) {
+    ...AdminItem
+  }
+}
+
+mutation UpdateItem($id: ID!, $input: UpdateItemInput!) {
+  updateItem(id: $id, input: $input) {
+    ...AdminItem
+  }
+}
+
+mutation SetItemStock($id: ID!, $stock: Int!) {
+  setItemStock(id: $id, stock: $stock) {
+    ...AdminItem
+  }
+}

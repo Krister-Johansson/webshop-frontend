@@ -1,0 +1,35 @@
+query Deliveries {
+  deliveries {
+    id
+    orderId
+    orderNumber
+    trackingNumber
+    carrier
+    status
+    failureReason
+    createdAt
+    deliveredAt
+    address {
+      name
+      street
+      postalCode
+      city
+      country
+    }
+  }
+}
+
+mutation MarkDelivered($id: ID!) {
+  markDelivered(id: $id) {
+    id
+    status
+    deliveredAt
+    order {
+      id
+      status
+      paymentCaptured
+      updatedAt
+      allowedActions
+    }
+  }
+}

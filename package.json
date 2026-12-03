@@ -1,0 +1,44 @@
+{
+  "name": "webshop-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Webshop frontend: the shop and the admin back office, on TanStack Start, UI SDK and Apollo Client",
+  "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.21.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --stream --filter \"./apps/**\" dev",
+    "build": "pnpm --filter \"./apps/**\" build",
+    "check": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "schema": "cp ../webshop-backend/schema.graphql schema/schema.graphql",
+    "codegen": "graphql-codegen",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typed-document-node": "^8.0.0",
+    "@graphql-codegen/typescript-operations": "^7.0.3",
+    "@types/node": "^26.6.11",
+    "graphql": "^16.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "typescript": "^7.0.2"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,ts,tsx,css,json,jsonc,md,yaml,yml}": [
+      "biome check --write --files-ignore-unknown=true --no-errors-on-unmatched"
+    ]
+  }
+}

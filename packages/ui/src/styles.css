@@ -1,0 +1,234 @@
+/* Declared first so the app's styles win over the few rules UI SDK adds. */
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* The shared components use Tailwind classes too, so Tailwind scans this package. */
+@source "./";
+
+/*
+ * Theme tokens: a cool neutral palette with Geist, in a light and a dark theme that map the same
+ * roles. Surfaces are layered: the page, cards raised on it with a hairline border and a soft
+ * shadow, and popovers above those. Status colors always come with a label or an icon.
+ * Light tokens live on :root. Dark tokens apply when UI SDK sets data-color-scheme="dark" on <html>,
+ * when it is "system" and the browser prefers dark, or under a .dark class. Portals render into
+ * <body>, so they pick up the same tokens without a wrapper class.
+ */
+
+/* Tailwind's dark: variant follows the same rules as the tokens below. */
+@custom-variant dark {
+  &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *, .dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-color-scheme="system"], [data-color-scheme="system"] *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--theme-font-sans);
+  --font-mono: var(--theme-font-mono);
+  --font-heading: var(--theme-font-heading);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --shadow-card: var(--card-shadow);
+  --shadow-raised: var(--raised-shadow);
+  --shadow-glow: var(--primary-glow);
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-bg: var(--status-ok-bg);
+  --color-status-ok-border: var(--status-ok-border);
+  --color-status-fail: var(--status-fail);
+  --color-status-fail-bg: var(--status-fail-bg);
+  --color-status-fail-border: var(--status-fail-border);
+  --color-status-pass: var(--status-pass);
+  --color-status-pass-bg: var(--status-pass-bg);
+  --color-status-pass-border: var(--status-pass-border);
+  --color-status-busy: var(--status-busy);
+  --color-status-busy-bg: var(--status-busy-bg);
+  --color-status-busy-border: var(--status-busy-border);
+}
+
+/* The pulsing dot of an order that is still being worked on. */
+@theme {
+  --animate-status-pulse: status-pulse 1.6s ease-out infinite;
+
+  @keyframes status-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 5px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --theme-font-sans: "Geist Variable", "Geist", sans-serif;
+  --theme-font-mono: "Geist Mono Variable", "Geist Mono", monospace;
+  --theme-font-heading: var(--theme-font-sans);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.006 286);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.006 286);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.006 286);
+  --primary: oklch(0.21 0.006 286);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.002 286);
+  --secondary-foreground: oklch(0.21 0.006 286);
+  --muted: oklch(0.962 0.002 286);
+  /* zinc-600: 7:1 on white and the page. */
+  --muted-foreground: oklch(0.47 0.014 286);
+  --accent: oklch(0.955 0.003 286);
+  --accent-foreground: oklch(0.21 0.006 286);
+  --destructive: oklch(0.55 0.21 25);
+  --border: oklch(0.915 0.004 286);
+  --input: oklch(0.89 0.005 286);
+  --ring: oklch(0.6 0.012 286);
+  /* The page behind the cards. */
+  --page: oklch(0.975 0.002 286);
+  /* A raised surface inside a card, such as a hovered row or a product tile. */
+  --surface: oklch(0.982 0.001 286);
+  --card-shadow: 0 1px 2px oklch(0.2 0.01 286 / 5%), 0 6px 20px -10px oklch(0.2 0.01 286 / 12%);
+  --raised-shadow: 0 1px 2px oklch(0.2 0.01 286 / 6%), 0 18px 40px -16px oklch(0.2 0.01 286 / 22%);
+  --primary-glow: 0 1px 2px oklch(0.2 0.01 286 / 20%), inset 0 1px 0 oklch(1 0 0 / 12%);
+  /* On its way, such as paid or shipped: blue. */
+  --status-ok: #1d5fa8;
+  --status-ok-bg: #eff5fc;
+  --status-ok-border: #c7dcf2;
+  /* Failed, needs attention: red. */
+  --status-fail: #c42b2b;
+  --status-fail-bg: #fdf2f2;
+  --status-fail-border: #f6caca;
+  /* Done and well, such as delivered: green. */
+  --status-pass: #15803d;
+  --status-pass-bg: #effaf3;
+  --status-pass-border: #bfe8cd;
+  /* Waiting or in progress: amber. */
+  --status-busy: #b45309;
+  --status-busy-bg: #fffaeb;
+  --status-busy-border: #fde3a7;
+}
+
+/* The dark token set. Kept in one place and applied by the selectors below. */
+@utility dark-tokens {
+  color-scheme: dark;
+  --background: oklch(0.145 0.003 286);
+  --foreground: oklch(0.965 0.002 286);
+  --card: oklch(0.182 0.004 286);
+  --card-foreground: oklch(0.965 0.002 286);
+  --popover: oklch(0.205 0.005 286);
+  --popover-foreground: oklch(0.965 0.002 286);
+  --primary: oklch(0.955 0.002 286);
+  --primary-foreground: oklch(0.17 0.004 286);
+  --secondary: oklch(0.235 0.005 286);
+  --secondary-foreground: oklch(0.965 0.002 286);
+  --muted: oklch(0.235 0.005 286);
+  --muted-foreground: oklch(0.69 0.01 286);
+  --accent: oklch(0.255 0.006 286);
+  --accent-foreground: oklch(0.965 0.002 286);
+  --destructive: oklch(0.7 0.19 23);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.62 0.012 286);
+  --page: oklch(0.135 0.003 286);
+  --surface: oklch(0.205 0.005 286);
+  --card-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 4%), 0 1px 2px oklch(0 0 0 / 35%),
+    0 10px 30px -14px oklch(0 0 0 / 70%);
+  --raised-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 6%), 0 2px 4px oklch(0 0 0 / 40%),
+    0 24px 48px -16px oklch(0 0 0 / 80%);
+  --primary-glow: 0 0 0 1px oklch(1 0 0 / 12%), 0 0 22px -6px oklch(1 0 0 / 45%);
+  --status-ok: oklch(0.76 0.13 250);
+  --status-ok-bg: oklch(0.76 0.13 250 / 10%);
+  --status-ok-border: oklch(0.76 0.13 250 / 26%);
+  --status-fail: oklch(0.7 0.19 23);
+  --status-fail-bg: oklch(0.7 0.19 23 / 10%);
+  --status-fail-border: oklch(0.7 0.19 23 / 28%);
+  --status-pass: oklch(0.79 0.17 155);
+  --status-pass-bg: oklch(0.79 0.17 155 / 9%);
+  --status-pass-border: oklch(0.79 0.17 155 / 24%);
+  --status-busy: oklch(0.83 0.14 80);
+  --status-busy-bg: oklch(0.83 0.14 80 / 10%);
+  --status-busy-border: oklch(0.83 0.14 80 / 26%);
+}
+
+[data-color-scheme="dark"],
+.dark {
+  @apply dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme="system"] {
+    @apply dark-tokens;
+  }
+}
+
+/* A card: raised on the page with a hairline border and a soft shadow. */
+@utility surface {
+  background-color: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  /* Keeps what a link or a script scrolls to clear of the sticky top bar. */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    margin: 0;
+    color: var(--foreground);
+    background-color: var(--page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    font-family: var(--theme-font-sans);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--status-ok) 35%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

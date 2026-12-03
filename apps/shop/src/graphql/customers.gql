@@ -1,0 +1,23 @@
+query Customers {
+  customers {
+    id
+    name
+    email
+    street
+    postalCode
+    city
+    country
+  }
+}
+
+mutation CreateCustomer($input: CreateCustomerInput!) {
+  createCustomer(input: $input) {
+    id
+    name
+    email
+    street
+    postalCode
+    city
+    country
+  }
+}
